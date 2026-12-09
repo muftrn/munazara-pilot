@@ -1,0 +1,621 @@
+
+        :root {
+            --bg-main: #1e293b;
+            --bg-card: #0f172a;
+            --border-color: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary: #3b82f6;
+            --hukumet: #ef4444;
+            --muhalefet: #06b6d4;
+            --success: #10b981;
+            --accent: #facc15;
+        }
+
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg-main); padding: 58px 20px 60px; color: var(--text-main); margin: 0; min-height: 100vh; position: relative; box-sizing: border-box; }
+        .card { background: var(--bg-card); padding: 30px; border-radius: 16px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.4); max-width: 850px; margin: 20px auto; border: 1px solid var(--border-color); }
+        h2 { font-size: 24px; font-weight: 700; margin-top: 0; margin-bottom: 20px; border-bottom: 2px solid var(--border-color); padding-bottom: 10px; color: var(--text-main); }
+        h3 { color: var(--text-muted); font-size: 18px; margin-top: 25px; }
+
+        .btn { display: block; width: 100%; padding: 14px; margin: 8px 0; background: #1e293b; color: var(--text-main); border: 1px solid var(--border-color); border-radius: 10px; cursor: pointer; font-weight: bold; text-align: center; transition: all 0.2s ease; font-size: 15px; }
+        .btn:hover { background: #334155; transform: translateY(-1px); }
+        .btn-active { background: var(--success) !important; border-color: var(--success); box-shadow: 0 0 12px rgba(16, 185, 129, 0.4); }
+        
+        input, textarea, select { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid var(--border-color); border-radius: 10px; box-sizing: border-box; background: #1e293b; color: var(--text-main); font-size: 15px; transition: border 0.2s; }
+        input:focus, select:focus { border-color: var(--primary); outline: none; }
+        
+        .btn-grid { display: grid; gap: 8px; margin: 12px 0; }
+        .kat-btn { background: #1e293b; border: 1px solid var(--border-color); color: var(--text-muted); }
+        .kat-btn.btn-active { background: var(--primary) !important; border-color: var(--primary); box-shadow: 0 0 12px rgba(59, 130, 246, 0.4); }
+        
+        .kriter-card { background: #111827; padding: 18px; border-radius: 12px; margin-bottom: 12px; border: 1px solid var(--border-color); }
+        .kriter-label { font-weight: 600; font-size: 14px; color: var(--text-main); display: block; }
+        .puan-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+        .puan-btn { width: 38px; height: 38px; border: 1px solid var(--border-color); border-radius: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 14px; background: #1f2937; color: var(--text-muted); transition: all 0.15s; font-weight: bold; }
+        .puan-btn:hover { color: #fff; border-color: #64748b; }
+        .puan-btn.selected { background: var(--success); color: white; border-color: var(--success); box-shadow: 0 0 10px rgba(16,185,129,0.4); }
+
+        .tutanak-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 20px; border-radius: 8px; overflow: hidden; }
+        .tutanak-table th { background: #111827; color: var(--text-muted); padding: 12px; border: 1px solid var(--border-color); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+        .tutanak-table td { padding: 12px; border: 1px solid var(--border-color); text-align: center; background: #161e2e; }
+        .tutanak-table tr:nth-child(even) td { background: #111827; }
+
+        .report-summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
+        .admin-summary-grid { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:10px; margin:14px 0 18px; }
+        .admin-metric { background:#111827; border:1px solid var(--border-color); border-radius:10px; padding:12px; text-align:center; }
+        .admin-metric strong { display:block; font-size:22px; color:var(--accent); margin-top:3px; }
+        .admin-metric span { font-size:11px; color:var(--text-muted); text-transform:uppercase; letter-spacing:.4px; }
+        .jury-ok { color:#34d399; font-weight:700; }
+        .jury-missing { color:#fbbf24; font-weight:700; }
+        .mvp-box { background: linear-gradient(135deg, #1e1b4b, #311042); border: 1px solid #4c1d95; padding: 15px; border-radius: 12px; text-align: center; }
+        .school-total-box { background: linear-gradient(135deg, #064e3b, #022c22); border: 1px solid #065f46; padding: 15px; border-radius: 12px; text-align: center; }
+        .summary-row { display: flex; justify-content: space-between; padding: 4px 10px; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 14px; }
+        .summary-name { font-weight: bold; color: var(--text-main); }
+        .summary-score { font-weight: 800; color: var(--accent); }
+        
+        .file-upload-wrapper { border: 2px dashed var(--border-color); padding: 20px; border-radius: 10px; text-align: center; background: #111827; margin: 15px 0; }
+        
+        .arge-footer { position: absolute; bottom: 15px; left: 0; width: 100%; text-align: center; font-size: 12px; color: var(--text-muted); opacity: 0.7; letter-spacing: 0.5px; }
+        .about-team-list { text-align: left; background: #111827; padding: 20px; border-radius: 12px; border: 1px solid var(--border-color); margin: 20px 0; }
+        .about-team-item { padding: 8px 12px; border-bottom: 1px solid rgba(255,255,255,0.05); font-weight: bold; color: var(--text-main); display: flex; align-items: center; gap: 10px; }
+        .about-team-item:last-child { border-bottom: none; }
+
+        @media (max-width:700px) { .admin-summary-grid { grid-template-columns:1fr 1fr; } }
+        @media print { .no-print { display: none !important; } body { background: white; color: black; padding-bottom: 0; } .card { border: none; box-shadow: none; padding: 0; max-width: 100%; } .tutanak-table td, .tutanak-table th { border: 1px solid #000; color: #000; background: #fff !important; } .report-summary-grid { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 15px !important; } .arge-footer { position: relative; margin-top: 50px; bottom: 0; color: #000 !important; opacity: 1; font-weight: bold; } }
+
+        .system-status { position: fixed; top: 10px; right: 10px; z-index: 9999; background: rgba(15,23,42,.94); border: 1px solid var(--border-color); border-radius: 999px; padding: 7px 11px; font-size: 11px; color: var(--text-muted); box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+        .status-dot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; vertical-align:1px; }
+        .status-dot.online { background:#10b981; }
+        .status-dot.offline { background:#ef4444; }
+        button:disabled { opacity:.45; cursor:not-allowed; transform:none !important; }
+        .sure-modal-bg { position:fixed;inset:0;background:rgba(0,0,0,.84);z-index:10000;display:flex;align-items:center;justify-content:center;padding:15px; }
+        .sure-modal-card { width:min(640px,98vw);max-height:92vh;overflow:auto;background:#0f172a;border:1px solid #475569;padding:20px;border-radius:14px;box-shadow:0 20px 70px #0009; }
+        .sure-team { background:#111827;border:1px solid #334155;padding:12px;border-radius:9px;min-width:0; }
+        .sure-team strong { display:block;min-height:44px;font-size:13px;line-height:1.4; }
+        .sure-team input { text-align:center;font-variant-numeric:tabular-nums;font-size:24px;letter-spacing:1px; }
+        .sure-team button { padding:9px; }
+        .sure-hint { font-size:12px;color:#94a3b8;margin:8px 0;line-height:1.5; }
+        .sure-skor { font-size:12px;white-space:nowrap; }
+
+        /* V3.4 - yalnızca arayüz düzeni; turnuva ve jüri veri/hesaplama kodu korunur */
+        .home-shell {max-width:1020px;margin:42px auto 22px;padding:0 12px;}
+        .home-head {margin-bottom:21px;}
+        .home-eyebrow {font-size:11px;letter-spacing:1.5px;font-weight:800;color:#93c5fd;text-transform:uppercase;margin-bottom:9px;}
+        .home-head h1 {font-size:clamp(25px,3.6vw,34px);line-height:1.17;letter-spacing:-.8px;margin:0 0 8px;color:#f8fafc;}
+        .home-head p {color:var(--text-muted);font-size:14px;line-height:1.5;margin:0;}
+        .home-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;}
+        .home-link {display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;min-height:154px;padding:21px;border:1px solid #334155;border-radius:15px;background:#0f172a;color:#f8fafc;cursor:pointer;transition:background .15s,border-color .15s,transform .15s;box-shadow:0 4px 18px rgba(0,0,0,.08);}
+        .home-link:hover {background:#16243c;border-color:#64748b;transform:translateY(-2px);}
+        .home-link:focus-visible {outline:3px solid #93c5fd;outline-offset:3px;}
+        .home-link.primary {background:linear-gradient(130deg,#1e40af,#1d4ed8);border-color:#3b82f6;}
+        .home-link.primary:hover {background:linear-gradient(130deg,#1e3a8a,#2563eb);}
+        .home-link .home-card-title {font-size:17px;font-weight:750;display:flex;gap:10px;align-items:center;margin-bottom:7px;}
+        .home-link .home-card-desc {font-size:12px;line-height:1.55;color:#cbd5e1;font-weight:400;max-width:380px;}
+        .home-link .home-arrow {align-self:flex-end;color:#cbd5e1;font-weight:bold;font-size:19px;line-height:1;}
+        .home-foot {margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;font-size:12px;color:#94a3b8;}
+        .home-foot button {background:none;border:0;color:#93c5fd;padding:5px 0;cursor:pointer;font:inherit;font-weight:650;}
+        .fixture-shell {max-width:1420px;margin:0 auto;}
+        .fixture-toolbar {display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 16px;background:#0f172a;border:1px solid #334155;border-radius:12px;margin-bottom:10px;flex-wrap:wrap;}
+        .fixture-toolbar-title {display:flex;flex-direction:column;gap:4px;}
+        .fixture-toolbar-title strong {font-size:19px;line-height:1.3;}
+        .fixture-toolbar-title span {font-size:12px;color:#94a3b8;}
+        .fixture-toolbar-actions {display:flex;gap:7px;align-items:center;flex-wrap:wrap;}
+        .fixture-toolbar-actions .btn {width:auto;margin:0;padding:9px 13px;font-size:13px;}
+        @media (max-width:680px){.home-shell{margin:20px auto}.home-grid{grid-template-columns:1fr}.home-link{min-height:133px}.fixture-toolbar-title strong{font-size:17px}}
+
+        /* V3.5: Puanlama ekranı, fikstürdeki mevcut maçları gösterir. */
+        .puanlama-bilgi {background:#101f33;border:1px solid #365174;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.55;margin:10px 0;}
+        .puanlama-bilgi.hata {border-color:#a35231;color:#fed7aa;}
+        .puanlama-etiket {font-size:12px;font-weight:750;color:#cbd5e1;display:block;margin-top:12px;}
+        .puanlama-kaynak {border:1px solid #475569;border-radius:10px;background:#101a2b;padding:16px;margin:12px 0;}
+        .puanlama-kaynak p {font-size:12px;color:#cbd5e1;line-height:1.5;margin:5px 0 12px;}
+        .puanlama-kaynak-grid {display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+        .puanlama-manuel summary {padding:8px 0;cursor:pointer;color:#93c5fd;font-size:12px;}
+        .puanlama-kaynak select {margin:5px 0;}
+        @media(max-width:700px){.puanlama-kaynak-grid{grid-template-columns:1fr;}}
+        /* V3.6 · iki modüllü ana ekran, operasyon araçları, sade yazdırma */
+        .print-only { display:none; }
+        .admin-menu-shell {max-width:900px;margin:30px auto;}
+        .admin-back {max-width:250px;margin-top:14px;}
+        .live-filter-bar {display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0 14px;}
+        .live-filter-bar input {max-width:410px;flex:1 1 250px;}
+        .live-filter-bar label {font-size:12px;color:#cbd5e1;}
+        .live-actions .btn {font-size:11px;line-height:1.35;}
+        .report-print-note {font-size:12px;color:#94a3b8;margin:0 0 10px;}
+        .sure-student-grid {display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+        .sure-student-row {display:grid;grid-template-columns:minmax(0,1fr) 110px 90px;gap:6px;align-items:center;margin:7px 0;border-bottom:1px solid #263244;padding-bottom:7px;}
+        .sure-student-row input {margin:0;padding:7px;font-size:15px;}
+        .sure-student-row .btn {margin:0;padding:8px 4px;font-size:11px;}
+        .sure-student-name {font-size:12px;min-width:0;overflow-wrap:anywhere;}
+        @media(max-width:700px){.sure-student-grid{grid-template-columns:1fr;}.sure-student-row{grid-template-columns:minmax(0,1fr) 100px 85px;}}
+        @page {size:A4 landscape;margin:10mm 9mm;}
+        @media print {
+            body {margin:0 !important;padding:0 !important;background:#fff !important;color:#111 !important;font-family:Arial,sans-serif !important;min-height:0 !important;height:auto !important;position:static !important;}
+            body > .arge-footer, body > .system-status {display:none !important;}
+            #app .card {padding:0 !important;margin:0 !important;border:0 !important;box-shadow:none !important;max-width:none !important;background:#fff !important;color:#111 !important;}
+            #app h2 {font-size:12pt !important;border:0 !important;margin:0 0 5mm !important;padding:0 !important;color:#111 !important;}
+            #adminMetrics,.report-summary-grid,#raporJuriKontrolKart,#rapor-tablosu,.report-print-note,#gunFiltre,#gunFiltreLabel {display:none !important;}
+            .print-only {display:block !important;}
+            .print-report-head {text-align:center;margin-bottom:5mm;color:#111;}
+            .print-report-head h3 {font-size:12pt;color:#111;margin:2mm 0;}
+            .print-report-head p {font-size:9pt;margin:1mm 0;}
+            .print-match-title {font-weight:bold;font-size:9pt;padding:4px 0 6px;color:#111;}
+            .print-score-table {width:100%;border-collapse:collapse;table-layout:fixed;font-size:8.7pt;}
+            .print-score-table th,.print-score-table td {border:1px solid #666 !important;background:#fff !important;color:#111 !important;padding:4px 5px;text-align:center;overflow-wrap:anywhere;}
+            .print-score-table td:nth-child(2),.print-score-table td:nth-child(3) {text-align:left;}
+            .print-score-table th {background:#f2f2f2 !important;}
+            .print-score-table tr {break-inside:avoid;page-break-inside:avoid;}
+            .print-signatures {margin-top:13mm !important;color:#111 !important;break-inside:avoid;}
+            .print-signatures > div {color:#111 !important;}
+            .report-outer-card > h2 {display:none !important;}
+        }
+        /* V3.19 - Her ekranda sağ üstten erişilebilen gezinme. */
+        .global-nav {position:fixed;top:12px;right:12px;z-index:14000;display:flex;gap:6px;align-items:center;max-width:calc(100vw - 24px);overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;box-sizing:border-box}
+        .global-nav button {border:1px solid #64748b;background:#172b48;color:#f8fafc;border-radius:8px;padding:8px 11px;font-size:11px;font-weight:750;cursor:pointer;white-space:nowrap;box-shadow:0 5px 16px #0007}
+        .global-nav button:hover {background:#25456e}
+        .live-extras {border:1px solid #475569;border-radius:7px;margin-top:5px;padding:5px;background:#19263a}
+        .live-extras summary {font-size:11px;font-weight:700;cursor:pointer;color:#cbd5e1;padding:3px}
+        @media(max-width:650px){body{padding:52px 10px 60px}.global-nav{top:10px;right:8px;left:8px;justify-content:flex-end;max-width:calc(100vw - 16px)}.global-nav button{font-size:10px;padding:7px 8px}}
+        @media print {.global-nav {display:none!important}}
+
+        /* V3.20 - bütün maçların tek yatay imza tutanağı. */
+        .takim-ekran-tablosu {min-width:1300px;font-size:11px;}
+        .ogrenci-detay-karti {margin:18px 0;border:1px solid #475569;border-radius:10px;padding:12px;background:#111827;}
+        .ogrenci-detay-karti summary {cursor:pointer;color:#93c5fd;font-weight:700;}
+        .ogrenci-detay-karti .tutanak-table {min-width:1750px;}
+        .toplu-print-head {text-align:center;color:#111;margin-bottom:6px;}
+        .toplu-print-head h2 {font-size:11pt;margin:0 0 3px;}
+        .toplu-print-head h3 {font-size:9pt;margin:0 0 4px;}
+        .toplu-print-head p {font-size:8pt;margin:0;}
+        .toplu-print-table {width:100%;table-layout:fixed;border-collapse:collapse;color:#111;font-size:var(--rapor-yazi,7pt);line-height:1.14;}
+        .toplu-print-table th,.toplu-print-table td {border:1px solid #5d6470;padding:var(--rapor-bosluk,3px 3px);overflow-wrap:anywhere;vertical-align:middle;background:#fff;color:#111;}
+        .toplu-print-table th {text-align:center;background:#eef1f4;font-weight:750;}
+        .toplu-print-table td:first-child {text-align:center;}
+        .toplu-print-table .num-cell {text-align:center;white-space:nowrap;}
+        .toplu-print-table th:nth-child(1){width:2%;}
+        .toplu-print-table th:nth-child(2){width:5%;}
+        .toplu-print-table th:nth-child(3),.toplu-print-table th:nth-child(4){width:10.4%;}
+        .toplu-print-table th:nth-child(5),.toplu-print-table th:nth-child(6),.toplu-print-table th:nth-child(7){width:4.1%;}
+        .toplu-print-table th:nth-child(8),.toplu-print-table th:nth-child(9){width:4.1%;}
+        .toplu-print-table th:nth-child(10){width:7%;}
+        .toplu-print-table th:nth-child(11){width:10%;}
+        .toplu-print-table th:nth-child(12),.toplu-print-table th:nth-child(13),.toplu-print-table th:nth-child(14){width:7%;}
+        .toplu-print-table th:nth-child(15),.toplu-print-table th:nth-child(16),.toplu-print-table th:nth-child(17){width:3%;}
+        .toplu-print-table .imza-bos {min-height:12px;}
+        .toplu-print-footer {color:#111;max-width:100%;font-size:7pt;margin-top:7px;line-height:1.35;}
+        .toplu-print-footer p {margin:0 0 6px;}
+        .toplu-komisyon {display:flex;justify-content:space-between;gap:8px;font-size:8pt;margin-top:14px;}
+        /* V3.29: Sonuç merkezinde günün/aktif maçının satırı otomatik odaklanır. */
+        #rapor-tablosu tr.rapor-otomatik-hedef td {
+            background:rgba(59,130,246,.25) !important;
+            border-top:2px solid #60a5fa !important;
+            border-bottom:2px solid #60a5fa !important;
+        }
+        #rapor-tablosu tr.rapor-otomatik-hedef td:first-child {border-left:3px solid #60a5fa !important;}
+        @media print {
+            @page { size:A3 landscape; margin:6mm 7mm; }
+            #app .report-outer-card {display:block !important;margin:0 !important;padding:0 !important;width:100% !important;max-width:none !important;}
+            #app .report-outer-card > :not(#raporKompaktYazdir) {display:none !important;}
+            #raporKompaktYazdir {display:block !important;width:100% !important;max-width:100% !important;break-inside:avoid;page-break-inside:avoid;zoom:var(--rapor-zoom,1);}
+            #raporKompaktYazdir .toplu-print-table td {height:var(--rapor-satir,auto);}
+            #raporKompaktYazdir .toplu-print-table tr {break-inside:avoid;page-break-inside:avoid;}
+            .toplu-print-table th,.toplu-print-table td {-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+            html,body {height:auto !important;margin:0 !important;padding:0 !important;overflow:visible !important;}
+        }
+    
+
+        /* V3.27: Sayaç puanlama boyunca görünür kalır. Geniş ekranda sağ kenarda sabit;
+           dar ekranda içerik üstünde sticky davranır, kriterleri örtmez. */
+        #ortakKonusmaSayaci { scroll-margin-top: 10px; overflow-wrap: anywhere; }
+        @media (min-width:1240px) {
+            #ortakKonusmaSayaci {
+                position: fixed !important;
+                top: 86px;
+                right: 12px;
+                width: clamp(140px, calc(50vw - 479px), 270px);
+                max-height: calc(100vh - 102px);
+                overflow-y: auto;
+                box-sizing: border-box;
+                margin: 0 !important;
+                padding: 12px !important;
+                z-index: 9997;
+                background: #101f33;
+                border-color: #52739a;
+                box-shadow: 0 12px 32px rgba(0,0,0,.55);
+                overflow-wrap: anywhere;
+            }
+            #ortakKonusmaSayaci .btn {
+                box-sizing: border-box;
+                max-width: 100%;
+                white-space: normal;
+                overflow-wrap: anywhere;
+                text-align: left;
+                font-size: 11px;
+                line-height: 1.35;
+            }
+        }
+        @media (max-width:1239px) {
+            #ortakKonusmaSayaci {
+                position: sticky;
+                top: 8px;
+                z-index: 120;
+                margin: 0 0 12px !important;
+                box-shadow: 0 8px 22px rgba(0,0,0,.42);
+                background: #101f33;
+            }
+        }
+
+    
+/* 3.37 — Bildirim Merkezi ve modal stilleri */
+.puan-guvence-overlay {position:fixed;inset:0;z-index:13000;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(5px);padding:clamp(10px,2vw,22px);box-sizing:border-box;background:rgba(2,6,23,.78);}
+.puan-guvence-modal {display:flex;flex-direction:column;width:min(920px,96vw);max-height:min(88vh,900px);overflow:hidden;border:1px solid #3b526e;border-radius:18px;background:#0f172a;box-shadow:0 24px 60px rgba(0,0,0,.55);}
+.puan-guvence-modal-head {display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 20px;border-bottom:1px solid #334155;background:linear-gradient(100deg,#12243b,#172d49);}
+.puan-guvence-modal-head h2 {margin:0;padding:0;border:0;font-size:20px;letter-spacing:-.02em;}
+.puan-guvence-modal-head button {border:0;border-radius:8px;width:34px;height:34px;font-size:17px;background:#334155;color:#fff;cursor:pointer;}
+.puan-guvence-modal-body {padding:clamp(12px,2vw,20px);overflow:auto;}
+.puan-guvence-criteria {display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;margin-top:10px;}
+.puan-guvence-criterion {display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:7px;background:#17263d;font-size:11px;color:#cbd5e1;}
+.puan-guvence-criterion b {color:#f8fafc;white-space:nowrap;}
+.puan-guvence-total {margin-top:8px;text-align:right;color:#facc15;font-size:12px;font-weight:800;}
+.puan-guvence-note {padding:12px;border-radius:10px;background:#17263d;color:#cbd5e1;font-size:12px;line-height:1.6;margin-bottom:12px;border-left:3px solid #3b82f6;}
+@media (max-width:760px) {
+ .puan-guvence-criteria {grid-template-columns:1fr;}
+ .puan-guvence-modal {max-height:92vh;}
+}
+.bildirim-summary {display:flex;align-items:flex-start;gap:12px;padding:14px 15px;margin-bottom:20px;border:1px solid #475569;border-radius:13px;background:#15263c;}
+.bildirim-summary-success {border-color:#1d6945;background:rgba(20,83,45,.2);}
+.bildirim-summary-warning {border-color:#9a6a1c;background:rgba(120,74,8,.16);}
+.bildirim-summary-neutral {border-color:#385a7c;background:rgba(30,64,99,.18);}
+.bildirim-summary-icon {display:grid;place-items:center;width:27px;height:27px;flex:0 0 27px;border-radius:50%;background:#334155;color:#f8fafc;font-weight:900;}
+.bildirim-summary-success .bildirim-summary-icon {background:#166534;}
+.bildirim-summary-warning .bildirim-summary-icon {background:#92400e;}
+.bildirim-summary div strong {font-size:13px;color:#f8fafc;}
+.bildirim-summary p {margin:4px 0 0;color:#cbd5e1;font-size:12px;line-height:1.5;}
+.bildirim-section-head {display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 9px;}
+.bildirim-section-head h3 {margin:0;color:#e2e8f0;font-size:14px;}
+.bildirim-section-head span {color:#94a3b8;font-size:11px;}
+.bildirim-item {padding:13px 14px;margin-bottom:9px;border:1px solid #334155;border-radius:12px;background:#101f33;}
+.bildirim-item-success {border-left:3px solid #22c55e;}
+.bildirim-item-error {border-left:3px solid #ef4444;}
+.bildirim-item-warning,.bildirim-item-queued,.bildirim-item-pending {border-left:3px solid #f59e0b;}
+.bildirim-item-head {display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+.bildirim-item-head strong {color:#f1f5f9;font-size:12px;}
+.bildirim-item-head time,.bildirim-item-head span {color:#a5b4c6;font-size:10px;text-align:right;}
+.bildirim-item p {margin:7px 0;color:#cbd5e1;font-size:11px;line-height:1.5;}
+.bildirim-item small {color:#94a3b8;font-size:10px;line-height:1.5;}
+.bildirim-error {color:#fecaca !important;border-top:1px solid rgba(248,113,113,.18);padding-top:7px;}
+.bildirim-history-row {display:flex;gap:10px;padding:10px 3px;border-bottom:1px solid rgba(71,85,105,.45);}
+.bildirim-history-row:last-child {border-bottom:0;}
+.bildirim-history-dot {width:8px;height:8px;flex:0 0 8px;margin-top:5px;border-radius:50%;background:#94a3b8;}
+.bildirim-history-dot.durum-success {background:#22c55e;}
+.bildirim-history-dot.durum-error {background:#ef4444;}
+.bildirim-history-dot.durum-queued,.bildirim-history-dot.durum-warning,.bildirim-history-dot.durum-pending {background:#f59e0b;}
+.bildirim-history-row div {min-width:0;}
+.bildirim-history-row strong {color:#e2e8f0;font-size:11px;}
+.bildirim-history-row p {margin:3px 0;color:#cbd5e1;font-size:11px;line-height:1.45;}
+.bildirim-history-row small {color:#94a3b8;font-size:10px;}
+.bildirim-empty {padding:13px;border:1px dashed #3d536e;border-radius:10px;color:#aab9ca;background:rgba(15,23,42,.45);font-size:11px;line-height:1.5;}
+.bildirim-footer-actions {display:flex;gap:9px;flex-wrap:wrap;margin-top:18px;padding-top:15px;border-top:1px solid #334155;}
+.bildirim-footer-actions button {padding:9px 12px;border:1px solid #45698e;border-radius:9px;background:#173452;color:#eaf4ff;font-size:11px;font-weight:700;cursor:pointer;}
+.bildirim-disclaimer {margin:14px 0 0;color:#8798ad;font-size:10px;line-height:1.5;}
+@media (max-width:520px) {
+ .bildirim-item-head {flex-direction:column;gap:5px;}
+ .bildirim-item-head time,.bildirim-item-head span {text-align:left;}
+ .puan-guvence-modal-head h2 {font-size:17px;}
+}
+
+/* 3.39 — Yönetici paneli 2×2 dengeli düzen */
+.global-nav .admin-global-notification {display:inline-flex;align-items:center;gap:7px;border-color:#3b82f6;background:linear-gradient(120deg,#173a63,#174a76);color:#eff6ff;}
+.global-nav .admin-global-notification:hover {background:#20558a;border-color:#60a5fa;}
+.admin-notification-count {display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:#dc2626;color:#fff;font-size:10px;font-weight:800;}
+.admin-dashboard {max-width:1100px;margin:20px auto 28px;}
+.admin-dashboard-head {display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:20px;padding-right:4px;}
+.admin-dashboard-head h1 {font-size:clamp(25px,3vw,32px);}
+.admin-dashboard-head-note {flex:0 0 auto;color:#8eb9e8;font-size:11px;border:1px solid #304a68;border-radius:999px;background:rgba(15,35,60,.75);padding:8px 12px;}
+.admin-dashboard-groups {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;align-items:stretch;}
+.admin-dashboard-group {min-width:0;padding:17px;border:1px solid #334b69;border-radius:16px;background:linear-gradient(145deg,rgba(17,35,59,.96),rgba(12,25,44,.97));box-shadow:0 10px 25px rgba(0,0,0,.15);}
+.admin-dashboard-group.group-tournament {grid-column:1 / -1;}
+.admin-dashboard-group.group-tournament .admin-tool-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+.admin-dashboard-group > header {display:flex;align-items:center;gap:11px;margin-bottom:13px;}
+.admin-group-icon {display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border:1px solid #355d88;border-radius:11px;background:#15385c;font-size:18px;}
+.admin-dashboard-group h2 {margin:0 0 3px;padding:0;border:0;font-size:16px;letter-spacing:-.2px;color:#eaf3ff;}
+.admin-dashboard-group > header p {margin:0;color:#91a8c2;font-size:10px;line-height:1.4;}
+.admin-tool-grid {display:grid;grid-template-columns:1fr;gap:9px;}
+.admin-tool-card {display:grid;grid-template-columns:40px minmax(0,1fr) 18px;align-items:center;gap:11px;width:100%;min-width:0;min-height:72px;padding:11px 12px;border:1px solid #314760;border-radius:12px;background:rgba(19,39,64,.84);color:#f1f5f9;text-align:left;cursor:pointer;transition:background .15s,border-color .15s,transform .15s;}
+.admin-tool-card:hover {background:#1a385b;border-color:#5b87b5;transform:translateY(-1px);}
+.admin-tool-card:focus-visible {outline:3px solid #93c5fd;outline-offset:2px;}
+.admin-tool-card.primary {border-color:#2c74bb;background:linear-gradient(115deg,#123a69,#15365d);}
+.admin-tool-card span:nth-child(2) {display:flex;flex-direction:column;gap:4px;min-width:0;}
+.admin-tool-card b {font-size:12px;line-height:1.35;}
+.admin-tool-card small {color:#aec0d5;font-size:10px;line-height:1.4;font-weight:400;}
+.admin-tool-card i {justify-self:end;color:#9ecaff;font-style:normal;font-size:18px;}
+.admin-tool-icon {display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:#1b456e;border:1px solid #356b9e;font-size:17px;}
+.group-participants .admin-tool-icon {background:#263f69;border-color:#536f9d;}
+.group-results .admin-tool-icon {background:#155044;border-color:#257a65;}
+.admin-dashboard-footer {display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;}
+.admin-dashboard-footer .admin-exit-button {background:#7f1d1d !important;border-color:#a83232;}
+@media (max-width:850px) {
+ .admin-dashboard {margin-top:14px;}
+ .admin-dashboard-groups,.admin-dashboard-group.group-tournament .admin-tool-grid {grid-template-columns:1fr;}
+ .admin-dashboard-group.group-tournament {grid-column:auto;}
+}
+@media (max-width:520px) {
+ .admin-dashboard-head {align-items:flex-start;flex-direction:column;gap:9px;}
+ .admin-dashboard-head-note {font-size:10px;}
+ .admin-dashboard-group {padding:13px;}
+ .admin-dashboard-group h2 {font-size:15px;}
+ .admin-tool-card {min-height:67px;padding:9px;}
+}
+
+/* 3.39 — Jüri modülü: adım adım seçim ve tablet öncelikli puanlama */
+.juri-selection-card {max-width:1080px !important;margin:24px auto 30px;padding:clamp(16px,2.2vw,28px);}
+.juri-selection-header,.juri-scoring-header {display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:18px;}
+.juri-page-eyebrow {display:block;margin-bottom:6px;color:#7dd3fc;font-size:10px;font-weight:850;letter-spacing:.14em;}
+.juri-selection-header h2,.juri-scoring-header h2 {margin:0 0 5px;padding:0;border:0;color:#f8fafc;font-size:clamp(21px,2.5vw,27px);letter-spacing:-.5px;}
+.juri-selection-header p,.juri-scoring-header p {margin:0;color:#9fb2c9;font-size:12px;line-height:1.5;}
+.juri-header-mark,.juri-scoring-role {flex:0 0 auto;padding:7px 10px;border:1px solid #345573;border-radius:999px;background:#112a45;color:#a9d8ff;font-size:10px;font-weight:750;}
+.juri-selection-card .puan-guvence-juri-actions {display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 15px;}
+.juri-selection-card .puan-guvence-juri-actions button {min-height:37px;padding:8px 12px;border-color:#3c5f81;background:#142b46;font-size:11px;}
+.juri-selection-card #juriOturumPanel {margin:12px 0 16px;padding:13px 15px;border-radius:12px;background:#111f33;}
+.juri-selection-card #juriOturumPanel > div {line-height:1.55;}
+.juri-step-block {margin:14px 0 0;padding:15px;border:1px solid #30465f;border-radius:14px;background:linear-gradient(135deg,rgba(15,31,51,.96),rgba(13,26,44,.93));}
+.juri-step-heading {display:flex;align-items:center;gap:10px;margin:0 0 12px;}
+.juri-step-heading > span {display:grid;place-items:center;width:29px;height:29px;flex:0 0 29px;border:1px solid #37648e;border-radius:9px;background:#183b60;color:#c7e6ff;font-size:11px;font-weight:850;}
+.juri-step-heading > div {display:flex;flex-direction:column;gap:2px;}
+.juri-step-heading b {color:#edf5ff;font-size:13px;}
+.juri-step-heading small {color:#91a8c2;font-size:10px;line-height:1.4;}
+.juri-category-grid .btn {min-height:48px;margin:0;border-radius:10px;font-size:13px;letter-spacing:.03em;}
+.juri-selection-card #puanlamaVeriDurumu {min-width:0;flex:1 1 240px;border-radius:9px;}
+.juri-selection-card #aktifMac {min-height:48px;border-radius:10px;border-color:#47617f;background:#0d1b2d;font-size:14px;}
+.juri-match-summary {margin-top:9px;padding:10px 12px;border:1px solid #30465f;border-radius:9px;background:rgba(7,17,30,.44);color:#b5c7dc;font-size:11px;line-height:1.55;}
+.juri-selection-card .puanlama-manuel {margin-top:7px;padding:0 10px;border:1px dashed #3b5875;border-radius:9px;background:rgba(12,27,45,.4);}
+.juri-selection-card .puanlama-manuel summary {padding:10px 0;font-size:11px;font-weight:700;}
+.juri-selection-card .puanlama-manuel select {min-height:43px;}
+.juri-side-grid .btn {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:67px;margin:0;padding:10px;border:1px solid #3a506a;border-radius:11px;font-size:13px;font-weight:850;}
+.juri-side-grid .btn small {color:#aabed4;font-size:10px;font-weight:500;line-height:1.3;overflow-wrap:anywhere;}
+.juri-side-grid .btn-active small {color:#f0f9ff;}
+.juri-student-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.juri-student-grid .ogr-btn {display:flex;align-items:center;justify-content:flex-start;min-width:0;min-height:58px;margin:0;padding:11px 13px;border:1px solid #334a63;border-radius:10px;background:#14243a;color:#dce8f5;text-align:left;font-size:12px;line-height:1.4;overflow-wrap:anywhere;box-shadow:none;}
+.juri-student-grid .ogr-btn::before {content:"";display:block;width:8px;height:8px;flex:0 0 8px;margin-right:9px;border:2px solid #68829e;border-radius:50%;}
+.juri-student-grid .ogr-btn.btn-active {border-color:#3b82f6;background:linear-gradient(110deg,#17437b,#15345a);color:#fff;box-shadow:inset 0 0 0 1px rgba(96,165,250,.2);}
+.juri-student-grid .ogr-btn.btn-active::before {border-color:#86efac;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.13);}
+.juri-selection-empty {grid-column:1/-1;padding:15px;border:1px dashed #3b536e;border-radius:10px;color:#91a8c2;text-align:center;font-size:11px;}
+.juri-live-status {padding:13px 15px;border-radius:12px;border-color:#344e69;background:#101f33;font-size:12px;}
+.juri-start-scoring-button {display:flex;align-items:center;justify-content:space-between;gap:15px;min-height:58px;margin:17px 0 10px;padding:13px 17px;border:1px solid #3983c4;border-radius:12px;background:linear-gradient(105deg,#174a81,#1d4ed8);color:#fff;font-size:15px;font-weight:850;box-shadow:0 8px 22px rgba(29,78,216,.18);}
+.juri-start-scoring-button span {font-size:22px;}
+.juri-start-scoring-button:disabled {opacity:.45;filter:saturate(.4);}
+.juri-advanced-settings {margin-top:7px;padding:10px 12px;border:1px dashed #765b2c;border-radius:10px;background:rgba(88,55,13,.12);}
+.juri-advanced-settings summary {color:#facc75;font-size:11px;font-weight:750;cursor:pointer;}
+.juri-advanced-settings p {margin:8px 0;color:#c6b38f;font-size:10px;line-height:1.5;}
+.juri-advanced-settings .btn {max-width:340px;margin:8px 0 0;padding:9px 12px;font-size:11px;}
+.juri-back-button {max-width:240px;margin:14px auto 0;background:#334155 !important;}
+/* Puanlama ekranı: iki sütunlu kriter kartları, büyük ve dokunmatik puanlar */
+.juri-scoring-card {max-width:1180px !important;margin:18px auto 38px;padding:clamp(14px,2vw,26px);}
+.juri-scoring-header {align-items:center;margin-bottom:16px;}
+.juri-scoring-header h2 {font-size:clamp(22px,2.6vw,30px);}
+.juri-scoring-role {text-align:center;white-space:normal;}
+.juri-scoring-card #ortakKonusmaSayaci,.juri-scoring-card #puanGirisSureNotu,.juri-scoring-card #juriSureBilgisi {margin:8px 0;border-radius:10px;font-size:12px;line-height:1.5;}
+.puan-progress-card {position:relative;margin:13px 0 17px;padding:14px 16px;border:1px solid #34516d;border-radius:13px;background:linear-gradient(110deg,#102944,#112239);}
+.puan-progress-top {display:flex;align-items:center;justify-content:space-between;gap:15px;}
+.puan-progress-top > div:first-child {display:flex;flex-direction:column;gap:4px;}
+.puan-progress-top span,.puan-progress-total small {color:#91b9da;font-size:9px;font-weight:850;letter-spacing:.11em;}
+.puan-progress-top strong {color:#f8fafc;font-size:15px;font-variant-numeric:tabular-nums;}
+.puan-progress-total {display:flex;flex-direction:column;align-items:flex-end;gap:3px;}
+.puan-progress-total b {color:#fde68a;font-size:20px;font-variant-numeric:tabular-nums;}
+.puan-progress-track {height:7px;margin:12px 0 8px;overflow:hidden;border-radius:999px;background:#263b53;}
+.puan-progress-track > div {height:100%;border-radius:999px;background:linear-gradient(90deg,#0ea5e9,#22c55e);transition:width .18s ease;}
+.puan-progress-foot {display:flex;justify-content:space-between;gap:10px;color:#9fb4ca;font-size:10px;line-height:1.4;}
+#kriterListesi.juri-criteria-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch;}
+#kriterListesi .puan-kriter-kart {min-width:0;margin:0;padding:13px 14px;border:1px solid #33485f;border-radius:12px;background:linear-gradient(145deg,#111f32,#0f1b2c);transition:border-color .15s,background .15s;}
+#kriterListesi .puan-kriter-kart.is-complete {border-color:#24754f;background:linear-gradient(145deg,rgba(13,61,47,.55),#0f1e2d);}
+.puan-kriter-head {display:flex;align-items:flex-start;justify-content:space-between;gap:9px;min-height:39px;}
+.puan-kriter-title {display:flex;align-items:flex-start;gap:9px;min-width:0;}
+.puan-kriter-no {display:grid;place-items:center;width:25px;height:25px;flex:0 0 25px;border:1px solid #3c5773;border-radius:8px;background:#1a3048;color:#b8d7f3;font-size:10px;font-weight:850;}
+.puan-kriter-title .kriter-label {padding-top:2px;color:#e9f1fa;font-size:12px;line-height:1.4;font-weight:700;}
+.puan-kriter-meta {display:flex;flex:0 0 auto;flex-direction:column;align-items:flex-end;gap:4px;white-space:nowrap;}
+.puan-kriter-max {color:#8ea6bf;font-size:9px;}
+.puan-kriter-value {color:#facc75;font-size:10px;}
+.puan-kriter-kart.is-complete .puan-kriter-value {color:#86efac;}
+#kriterListesi .puan-row {display:flex;flex-wrap:nowrap;gap:5px;margin-top:10px;}
+#kriterListesi .puan-btn {display:grid;place-items:center;flex:1 1 0;min-width:0;max-width:54px;width:auto;height:43px;padding:0;border:1px solid #3b5068;border-radius:9px;background:#1b2b40;color:#c3d2e2;font-size:13px;font-weight:800;touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
+#kriterListesi .puan-btn:hover {border-color:#7da3c8;background:#263d58;color:#fff;}
+#kriterListesi .puan-btn:focus-visible {outline:3px solid #93c5fd;outline-offset:2px;}
+#kriterListesi .puan-btn.selected {border-color:#22c55e;background:#16804a;color:#fff;box-shadow:0 0 0 2px rgba(34,197,94,.16);}
+.juri-draft-status {margin:13px 0 8px;border-radius:10px;font-size:11px;line-height:1.45;}
+.puanlama-action-bar {position:sticky;bottom:0;z-index:80;display:grid;grid-template-columns:minmax(120px,.55fr) minmax(230px,1.2fr) auto;align-items:center;gap:10px;margin:12px -1px -1px;padding:12px;border:1px solid #36516e;border-radius:13px;background:rgba(9,23,39,.96);box-shadow:0 -8px 24px rgba(0,0,0,.25);backdrop-filter:blur(12px);}
+.puan-action-summary {display:flex;flex-direction:column;gap:3px;}
+.puan-action-summary strong {color:#f8fafc;font-size:16px;font-variant-numeric:tabular-nums;}
+.puan-action-summary span {color:#8fa7c1;font-size:9px;}
+.puanlama-action-bar #btnPuanGonder {min-height:47px;margin:0;padding:10px 15px;border:0;border-radius:10px;background:#16804a;color:#fff;font-size:13px;font-weight:850;}
+.puanlama-action-bar #btnPuanGonder:disabled {background:#34465a;color:#9badbf;opacity:1;}
+.puan-action-back {min-height:42px;padding:8px 12px;border:1px solid #40566f;border-radius:9px;background:#182a40;color:#d4e3f2;font-size:10px;font-weight:700;cursor:pointer;}
+@media (max-width:980px) {
+ #kriterListesi.juri-criteria-grid {grid-template-columns:1fr;}
+ .juri-scoring-card {max-width:850px !important;}
+}
+ @media (max-width:650px) {
+  .juri-selection-card {margin:8px auto 20px;padding:12px;}
+  .juri-selection-header,.juri-scoring-header {flex-direction:column;align-items:flex-start;gap:8px;}
+  .juri-header-mark,.juri-scoring-role {align-self:flex-start;}
+  .juri-step-block {padding:11px;}
+  .juri-student-grid {grid-template-columns:1fr;}
+  .juri-side-grid .btn {min-height:60px;font-size:12px;}
+  .juri-scoring-card {margin:6px auto 25px;padding:10px;}
+  #kriterListesi .puan-kriter-kart {padding:11px;}
+  #kriterListesi .puan-row {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;}
+  #kriterListesi .puan-btn {max-width:none;height:44px;font-size:13px;border-radius:8px;}
+ .puan-progress-card {padding:11px;}
+ .puan-progress-foot {flex-direction:column;gap:3px;}
+ .puanlama-action-bar {grid-template-columns:1fr 1fr;gap:8px;padding:9px;}
+ .puan-action-summary {grid-column:1/2;}
+ .puanlama-action-bar #btnPuanGonder {grid-column:2/3;grid-row:1/3;min-height:62px;font-size:12px;}
+ .puan-action-back {grid-column:1/2;grid-row:2/3;}
+}
+@media (max-width:390px) {
+ .juri-category-grid .btn {font-size:11px;padding:9px 6px;}
+ .puan-kriter-head {gap:6px;}
+ .puan-kriter-title {gap:6px;}
+ .puan-kriter-title .kriter-label {font-size:11px;}
+ .puan-kriter-no {width:23px;height:23px;flex-basis:23px;}
+ .puan-kriter-max {font-size:8px;}
+ .puan-kriter-value {font-size:9px;}
+ .puanlama-action-bar {grid-template-columns:1fr 1fr;}
+ .puanlama-action-bar #btnPuanGonder {font-size:10px;}
+}
+
+/* Hafif bildirim (toast) */
+.app-toast-stack {position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:15000;display:flex;flex-direction:column;gap:8px;max-width:min(460px,calc(100vw - 24px));pointer-events:none;}
+.app-toast {padding:11px 16px;border-radius:11px;border:1px solid #3b5575;background:rgba(15,23,42,.96);color:#f1f5f9;font-size:13px;font-weight:650;line-height:1.4;box-shadow:0 12px 30px rgba(0,0,0,.45);backdrop-filter:blur(8px);animation:toastIn .18s ease;}
+.app-toast.success {border-color:#22c55e;background:rgba(13,61,47,.96);color:#dcfce7;}
+.app-toast.warning {border-color:#f59e0b;background:rgba(92,53,9,.96);color:#fef3c7;}
+.app-toast.error {border-color:#ef4444;background:rgba(105,21,21,.96);color:#fee2e2;}
+@keyframes toastIn {from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* 3.62 — Okul/Öğrenci Listeleri ve Canlı Operasyon Paneli Yenilemesi */
+.page-shell {max-width:1200px;margin:18px auto 34px;display:flex;flex-direction:column;gap:16px;}
+.students-page {max-width:1040px;}
+.page-head-bar {display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 22px;border:1px solid #334b69;border-radius:16px;background:linear-gradient(135deg,rgba(15,31,52,.97),rgba(13,25,44,.97));box-shadow:0 12px 28px rgba(0,0,0,.22);}
+.page-head-bar h1 {margin:0 0 6px;font-size:clamp(22px,2.8vw,30px);letter-spacing:-.5px;color:#f8fafc;}
+.page-head-bar p {margin:0;color:#9eb2c9;font-size:13px;line-height:1.45;}
+.page-head-actions {display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.seg-tabs {display:inline-flex;gap:4px;padding:4px;border:1px solid #334b69;border-radius:11px;background:#0b1728;}
+.seg-tab {border:0;border-radius:8px;padding:8px 15px;background:transparent;color:#94a3b8;font-size:12px;font-weight:750;cursor:pointer;transition:background .15s,color .15s;}
+.seg-tab:hover {color:#e2e8f0;background:rgba(51,65,85,.35);}
+.seg-tab.is-active {background:#2563eb;color:#fff;box-shadow:0 4px 12px rgba(37,99,235,.32);}
+.btn-pill-action {border:1px solid #3b6594;border-radius:10px;padding:9px 14px;background:#163456;color:#e0f2fe;font-size:12px;font-weight:750;cursor:pointer;transition:background .15s,border-color .15s;}
+.btn-pill-action:hover {background:#1e4672;border-color:#60a5fa;}
+.btn-pill-action.is-green {border-color:#1f7a58;background:#114634;color:#d1fae5;}
+.btn-pill-action.is-green:hover {background:#175c45;border-color:#34d399;}
+
+.student-import-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+.panel-card {padding:18px 20px;border:1px solid #334b69;border-radius:15px;background:linear-gradient(145deg,#101f34,#0d192b);display:flex;flex-direction:column;}
+.panel-card-head {display:flex;align-items:center;gap:11px;margin-bottom:14px;}
+.panel-icon {display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border-radius:10px;background:#183a61;border:1px solid #366494;font-size:17px;}
+.panel-icon.is-green {background:#124433;border-color:#247a5b;}
+.panel-card-head h2 {margin:0 0 2px;padding:0;border:0;font-size:16px;color:#f1f5f9;}
+.panel-card-head small {color:#94a3b8;font-size:11px;line-height:1.35;}
+.field-label {font-size:11px;font-weight:750;color:#cbd5e1;margin-top:6px;display:block;}
+.panel-card input[type="text"] {margin:5px 0 10px;background:#0a1525;border-color:#334b69;}
+.file-upload-box {flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:16px;margin:4px 0 12px;border:1.5px dashed #3b5878;border-radius:12px;background:#0b1626;text-align:center;}
+.file-upload-box input[type="file"] {margin:0;padding:6px;border:0;background:transparent;font-size:12px;color:#cbd5e1;}
+.file-upload-box small {color:#94a3b8;font-size:11px;line-height:1.4;}
+.btn-primary-solid {background:#2563eb;border:0;margin:auto 0 0;padding:11px 14px;}
+.btn-primary-solid:hover {background:#1d4ed8;}
+.btn-success-solid {background:#059669;border:0;margin:auto 0 0;padding:11px 14px;}
+.btn-success-solid:hover {background:#047857;}
+
+.student-directory-panel,.ops-panel {padding:18px 20px;border:1px solid #334b69;border-radius:16px;background:#0f192b;}
+.directory-toolbar,.ops-toolbar {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;}
+.directory-title {display:flex;align-items:center;gap:10px;}
+.directory-title h2 {margin:0;padding:0;border:0;font-size:18px;color:#f1f5f9;}
+.count-pill {display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:#162d49;border:1px solid #33557a;color:#93c5fd;font-size:11px;font-weight:750;white-space:nowrap;}
+.directory-search {width:min(300px,100%);margin:0;padding:9px 12px;border:1px solid #38516e;border-radius:10px;background:#0a1525;font-size:13px;}
+
+.school-accordion {margin-bottom:9px;border:1px solid #2c4159;border-radius:12px;background:#111f33;overflow:hidden;transition:border-color .15s;}
+.school-accordion.is-open {border-color:#3b82f6;}
+.school-accordion-head {width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;border:0;background:transparent;color:#f1f5f9;font-size:14px;font-weight:700;text-align:left;cursor:pointer;}
+.school-accordion-head:hover {background:rgba(30,58,95,.35);}
+.school-accordion-name {min-width:0;overflow-wrap:anywhere;}
+.school-accordion-meta {display:flex;align-items:center;gap:10px;flex:0 0 auto;}
+.school-chevron {color:#94a3b8;font-size:14px;transition:transform .15s;}
+.school-accordion.is-open .school-chevron {transform:rotate(180deg);color:#60a5fa;}
+.school-accordion-body {padding:12px 15px 14px;border-top:1px solid #263950;background:#0b1524;}
+.school-detail-head {display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #1e2d42;}
+
+.student-row {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 4px;border-bottom:1px solid rgba(51,65,85,.45);}
+.student-row:last-child {border-bottom:0;}
+.student-row-info {display:flex;align-items:center;gap:10px;min-width:0;flex:1;}
+.student-role-badge {flex:0 0 auto;padding:3px 8px;border-radius:6px;background:#172a42;border:1px solid #2d4c70;color:#93c5fd;font-size:10px;font-weight:750;}
+.student-row-name {color:#e2e8f0;font-size:13px;font-weight:600;overflow-wrap:anywhere;}
+.student-row-actions {display:flex;gap:6px;flex:0 0 auto;}
+.btn-inline-edit,.btn-inline-danger {border-radius:7px;padding:6px 10px;font-size:11px;font-weight:700;cursor:pointer;}
+.btn-inline-edit {border:1px solid #3b6594;background:#163456;color:#dbeafe;}
+.btn-inline-edit:hover {background:#1e4672;}
+.btn-inline-danger {border:1px solid #7f2929;background:rgba(127,29,29,.35);color:#fecaca;}
+.btn-inline-danger:hover {background:#991b1b;color:#fff;}
+
+/* Canlı Operasyon Paneli */
+.ops-transfer-ok {padding:10px 14px;border:1px solid #1f6b49;border-radius:11px;background:rgba(16,80,53,.22);color:#a7f3d0;font-size:12px;}
+.ops-transfer-warn {margin:0;border-color:#9a3412;}
+.ops-search-group {display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.ops-check-pill {display:inline-flex;align-items:center;gap:6px;padding:8px 11px;border:1px solid #334b69;border-radius:10px;background:#0b1728;color:#cbd5e1;font-size:12px;cursor:pointer;white-space:nowrap;}
+.ops-check-pill input {width:auto;margin:0;}
+.ops-note {font-size:12px;color:#94a3b8;margin:0 0 12px;line-height:1.45;}
+.ops-table-wrap {overflow-x:auto;}
+.ops-table {margin-top:0;}
+.ops-table th {font-size:11px;padding:10px 9px;white-space:nowrap;}
+.ops-table td {padding:10px 9px;vertical-align:middle;}
+.ops-match-cell {display:flex;align-items:flex-start;gap:8px;text-align:left;min-width:210px;}
+.ops-no-pill {flex:0 0 auto;padding:3px 7px;border-radius:6px;background:#172d49;border:1px solid #355880;color:#93c5fd;font-size:11px;font-weight:800;}
+.ops-match-teams {display:flex;flex-direction:column;gap:2px;font-size:12px;line-height:1.35;}
+.ops-match-teams small {color:#94a3b8;font-size:10px;}
+.ops-vs {color:#64748b;font-weight:600;font-size:11px;}
+.ops-badge {display:inline-block;padding:3px 8px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.3px;white-space:nowrap;}
+.ops-badge.is-open {background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.4);color:#6ee7b7;}
+.ops-badge.is-official {background:rgba(59,130,246,.16);border:1px solid rgba(59,130,246,.42);color:#93c5fd;}
+.ops-badge.is-closed {background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.4);color:#fcd34d;}
+.ops-badge.is-cancel {background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.4);color:#fca5a5;}
+.ops-sub {font-size:10px;color:#94a3b8;margin-top:3px;}
+.ops-warn-sub {font-size:10px;color:#fbbf24;margin-top:2px;}
+.ops-num {font-variant-numeric:tabular-nums;white-space:nowrap;}
+.ops-result-cell {font-size:11px;text-align:left !important;min-width:140px;}
+.live-actions {min-width:165px;}
+.live-extras-menu {display:flex;flex-direction:column;gap:4px;margin-top:6px;}
+.ops-menu-btn {width:100%;padding:7px 9px;margin:0;border:1px solid #3b516b;border-radius:7px;background:#1a293d;color:#f1f5f9;font-size:11px;font-weight:700;text-align:left;cursor:pointer;transition:background .12s;}
+.ops-menu-btn:hover:not(:disabled) {background:#253b57;}
+.ops-menu-btn:disabled {opacity:.42;cursor:not-allowed;}
+.ops-menu-btn.is-primary {background:#0f766e;border-color:#14b8a6;text-align:center;}
+.ops-menu-btn.is-primary:hover:not(:disabled) {background:#0d9488;}
+.ops-menu-btn.is-info {background:#173b61;border-color:#2b6cb0;}
+.ops-menu-btn.is-warn {background:#784509;border-color:#b45309;}
+.ops-menu-btn.is-accent {background:#4c1d95;border-color:#7c3aed;}
+.ops-menu-btn.is-danger {background:#7f1d1d;border-color:#b91c1c;}
+
+.page-footer-bar {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.page-footer-group {display:flex;gap:8px;flex-wrap:wrap;}
+.btn-secondary-inline {border:1px solid #475569;border-radius:10px;padding:10px 15px;background:#1e293b;color:#e2e8f0;font-size:13px;font-weight:700;cursor:pointer;}
+.btn-secondary-inline:hover {background:#334155;}
+
+@media (max-width:760px) {
+ .page-head-bar {padding:15px;}
+ .student-import-grid {grid-template-columns:1fr;}
+ .student-directory-panel,.ops-panel {padding:14px;}
+ .directory-search {width:100%;}
+ .student-row {flex-direction:column;align-items:flex-start;}
+ .student-row-actions {width:100%;justify-content:flex-end;}
+}
+
+/* 3.63 — Jüri Seçim Ekranı İyileştirmesi */
+.juri-selection-shell {max-width:1040px;gap:12px;}
+.juri-selection-shell .juri-step-block {margin:0;}
+.juri-selection-shell #juriOturumPanel {margin:0;}
+.juri-status-line {font-size:11px;color:#8ea6bf;padding:2px 4px;}
+.juri-student-grid .ogr-btn {justify-content:space-between;gap:10px;}
+.ogr-btn-label {flex:1;min-width:0;overflow-wrap:anywhere;}
+.ogr-scored-pill {flex:0 0 auto;display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;background:rgba(16,185,129,.18);border:1px solid rgba(16,185,129,.45);color:#6ee7b7;font-size:10px;font-weight:800;white-space:nowrap;}
+.juri-student-grid .ogr-btn.is-scored {border-color:rgba(16,185,129,.45);}
+.juri-student-grid .ogr-btn.btn-active .ogr-scored-pill {background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35);color:#fff;}
+
+/* 3.64 — Vurgulu Maç Hero Kartı ve 2 Sütunlu Okul Listesi */
+.juri-match-hero {margin-top:12px;padding:15px 16px;border:1px solid #38618c;border-radius:13px;background:linear-gradient(135deg,rgba(15,37,64,.96),rgba(12,27,48,.96));box-shadow:0 8px 22px rgba(0,0,0,.22);}
+.juri-match-hero-top {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;}
+.juri-match-hero-meta {display:flex;align-items:center;gap:8px;font-size:12px;color:#cbd5e1;font-weight:600;}
+.juri-today-pill {display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:rgba(16,185,129,.18);border:1px solid rgba(16,185,129,.5);color:#6ee7b7;font-size:10px;font-weight:850;letter-spacing:.4px;}
+.juri-match-hero-vs {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;}
+.juri-hero-team {padding:11px 13px;border-radius:10px;background:#0a1728;border:1px solid #2c4563;display:flex;flex-direction:column;gap:4px;min-width:0;}
+.juri-hero-team.is-huk {border-left:4px solid var(--hukumet);}
+.juri-hero-team.is-muh {border-left:4px solid var(--muhalefet);}
+.juri-hero-team small {font-size:10px;font-weight:850;letter-spacing:.08em;color:#94a3b8;}
+.juri-hero-team.is-huk small {color:#fca5a5;}
+.juri-hero-team.is-muh small {color:#67e8f9;}
+.juri-hero-team strong {font-size:15px;line-height:1.3;color:#f8fafc;overflow-wrap:anywhere;}
+.juri-hero-vs-badge {padding:6px 10px;border-radius:999px;background:#172d49;border:1px solid #355880;color:#93c5fd;font-size:11px;font-weight:900;letter-spacing:.5px;}
+@media (max-width:680px) {
+ .juri-match-hero-vs {grid-template-columns:1fr;gap:8px;}
+ .juri-hero-vs-badge {justify-self:center;}
+}
+
+.schools-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start;}
+.schools-grid .school-accordion {margin-bottom:0;}
+.schools-grid .school-accordion.is-open {grid-column:1 / -1;}
+@media (max-width:760px) {.schools-grid {grid-template-columns:1fr;}}

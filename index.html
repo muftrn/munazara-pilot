@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PİLOT · Münazara Yönetim Sistemi Pro</title>
+    <!-- Firebase Kütüphaneleri -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+    <!-- Excel (.xlsx) Okuma Kütüphanesi (SheetJS) -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+    <script src="js/pilot-config.js?v=pilot-1"></script>
+    <script>
+        // PİLOT KORUMASI 1: Tarayıcı verileri (jüri oturumu, çevrimdışı puan kuyruğu vb.)
+        // asıl sistemle aynı alan adında açılsa bile karışmasın diye "pilot:" önekiyle saklanır.
+        (function(){
+            const P='pilot:';
+            const g=Storage.prototype.getItem, s=Storage.prototype.setItem, r=Storage.prototype.removeItem;
+            Storage.prototype.getItem=function(k){return g.call(this,P+k);};
+            Storage.prototype.setItem=function(k,v){return s.call(this,P+k,v);};
+            Storage.prototype.removeItem=function(k){return r.call(this,P+k);};
+        })();
+
+        // PİLOT KORUMASI 2: Yalnız pilot Firebase projesine bağlanılır. Ayar boşsa veya
+        // asıl sistemin veritabanını gösteriyorsa uygulama hiçbir veriye bağlanmadan durur.
+        const ASIL_SISTEM_PROJE = 'munazara-dd98d';
+        const firebaseConfig = window.PILOT_FIREBASE_CONFIG || {};
+        const pilotAyarHatasi = !firebaseConfig.databaseURL || !firebaseConfig.projectId
+            ? 'Pilot Firebase ayarları girilmemiş (js/pilot-config.js).'
+            : (String(firebaseConfig.databaseURL).includes(ASIL_SISTEM_PROJE) || firebaseConfig.projectId === ASIL_SISTEM_PROJE)
+                ? 'Pilot ayarları ASIL sistemin veritabanını gösteriyor. Güvenlik için durduruldu.'
+                : '';
+        if (pilotAyarHatasi) {
+            document.addEventListener('DOMContentLoaded', () => {
+                document.body.innerHTML = '<div style="max-width:640px;margin:15vh auto;padding:24px;border:3px solid #c0392b;border-radius:12px;font:16px/1.5 system-ui;color:#c0392b"><b>PİLOT SÜRÜM ÇALIŞMIYOR</b><br>' + pilotAyarHatasi + '</div>';
+            });
+            throw new Error(pilotAyarHatasi);
+        }
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+    </script>
+    <style>
+        .pilot-serit{position:fixed;top:0;left:0;right:0;z-index:99999;background:#c0392b;color:#fff;text-align:center;font:700 13px/1 system-ui;letter-spacing:.08em;padding:6px 0;pointer-events:none}
+        body{padding-top:25px}
+    </style>
+    <link rel="stylesheet" href="css/app.css?v=20261208-sayac-v9">
+</head>
+<body>
+<div class="pilot-serit">PİLOT SÜRÜM · ASIL SİSTEM DEĞİLDİR · PUANLAR RESMÎ KAYDA GEÇMEZ</div>
+
+<div id="app"></div>
+
+<div class="arge-footer">
+    © 2026 Iğdır Millî Eğitim Müdürlüğü — Tüm Hakları Saklıdır.
+</div>
+
+    <!-- Classic-script ordering preserves shared globals and inline onclick handlers. -->
+    <script src="js/fixture-data.js?v=20261208-sayac-v9"></script>
+    <script src="js/00-core.js?v=20261208-sayac-v9"></script>
+    <script src="js/10-scoring.js?v=20261208-sayac-v9"></script>
+    <script src="js/20-reports.js?v=20261208-sayac-v9"></script>
+    <script src="js/30-admin.js?v=20261208-sayac-v9"></script>
+    <script src="js/35-sure.js?v=20261208-sayac-v9"></script>
+    <script src="js/40-students.js?v=20261208-sayac-v9"></script>
+    <script src="js/60-fixture-admin.js?v=20261208-sayac-v9"></script>
+    <script src="js/70-bootstrap.js?v=20261208-sayac-v9"></script>
+
+</body>
+</html>

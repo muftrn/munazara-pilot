@@ -22,7 +22,10 @@
 
     function yzAnahtar() { return localStorage.getItem('yzGeminiKey') || ''; }
     function yzModel() { return localStorage.getItem('yzGeminiModel') || ''; }
-    function yzKonu() { return localStorage.getItem('yzMunazaraKonusu') || ''; }
+    function yzTezHuk() { return localStorage.getItem('yzTezHuk') || localStorage.getItem('yzMunazaraKonusu') || ''; }
+    function yzTezMuh() { return localStorage.getItem('yzTezMuh') || ''; }
+    function yzKonu() { const h = yzTezHuk(), m = yzTezMuh(); return h || m ? `Hükümet: ${h || '—'} | Muhalefet: ${m || '—'}` : ''; }
+    const YZ_OTOMATIK = '__otomatik__';
     function yzSimdi() { return Date.now() + (yz.sunucuFarki || 0); }
     function yzSaniyeMetni(sn) { sn = Math.max(0, Math.round(sn || 0)); return String(Math.floor(sn / 60)).padStart(2, '0') + ':' + String(sn % 60).padStart(2, '0'); }
     function yzOgrAnahtari(ad) { return skorEslesmeAnahtari(String(ad || '').split(' (')[0]); }
@@ -50,8 +53,11 @@
                 <select id="yzModelSec" onchange="localStorage.setItem('yzGeminiModel',this.value)"></select>
                 <button class="btn" style="width:auto" onclick="yzModelleriGetir()">Modelleri getir</button>
             </div>
-            <label class="puanlama-etiket" for="yzKonu">Münazara konusu (önerge)</label>
-            <input id="yzKonu" value="${htmlEscape(yzKonu())}" placeholder="Örn. Yapay zekâ eğitimde öğretmenin yerini alabilir." onchange="localStorage.setItem('yzMunazaraKonusu',this.value.trim())">
+            <label class="puanlama-etiket" for="yzTezHuk">Hükümetin savunduğu tez</label>
+            <input id="yzTezHuk" value="${htmlEscape(yzTezHuk())}" placeholder="Örn. Teknoloji insanları birbirine yakınlaştırır." onchange="localStorage.setItem('yzTezHuk',this.value.trim())">
+            <label class="puanlama-etiket" for="yzTezMuh">Muhalefetin savunduğu tez</label>
+            <input id="yzTezMuh" value="${htmlEscape(yzTezMuh())}" placeholder="Örn. Teknoloji insanları birbirinden uzaklaştırır." onchange="localStorage.setItem('yzTezMuh',this.value.trim())">
+            <div class="sure-hint">Tezler her maçta değişiyorsa maç başlamadan önce güncelleyin; o andan sonraki konuşmalar yeni tezlerle değerlendirilir.</div>
 
             <h3>2 · Maç</h3>
             <div class="btn-grid" style="grid-template-columns:1fr 1fr">
@@ -163,14 +169,22 @@
                 !['boş', 'bay'].includes(fiksturIstisnaNorm(m.hukOkul)) && !['boş', 'bay'].includes(fiksturIstisnaNorm(m.muhOkul)))
                 .sort((a, b) => (Number(b.fiksturNo) || 0) - (Number(a.fiksturNo) || 0));
             const sel = document.getElementById('yzMacSec'); if (!sel) return;
-            sel.innerHTML = '<option value="">Bir maç seçin</option>' + arr.map(m => `<option value="${htmlEscape(m.id)}">${m.fiksturNo ? '#' + m.fiksturNo + ' · ' : ''}${htmlEscape(m.hukOkul)} — ${htmlEscape(m.muhOkul)}${m.durum === 'kapali' ? ' (kapalı)' : ''}</option>`).join('');
-            if (yz.macId && maclar.has(yz.macId)) { sel.value = yz.macId; yzMacSecildi(yz.macId); }
+            sel.innerHTML = `<option value="">Bir maç seçin</option><option value="${YZ_OTOMATIK}">⚡ Otomatik — ${htmlEscape(kategori)} maçlarından sayacı başlayanı takip et</option>` + arr.map(m => `<option value="${htmlEscape(m.id)}">${m.fiksturNo ? '#' + m.fiksturNo + ' · ' : ''}${htmlEscape(m.hukOkul)} — ${htmlEscape(m.muhOkul)}${m.durum === 'kapali' ? ' (kapalı)' : ''}</option>`).join('');
+            if (yz.otomatik) { sel.value = YZ_OTOMATIK; yzMacSecildi(YZ_OTOMATIK); }
+            else if (yz.macId && maclar.has(yz.macId)) { sel.value = yz.macId; yzMacSecildi(yz.macId); }
         } catch (e) { const sel = document.getElementById('yzMacSec'); if (sel) sel.innerHTML = '<option value="">Maçlar yüklenemedi: ' + htmlEscape(e.message || e) + '</option>'; }
     }
 
     function yzMacSecildi(mid) {
-        if (yz.dinliyor && mid !== yz.macId) { alert('Dinleme açıkken maç değiştirilemez. Önce durdurun.'); document.getElementById('yzMacSec').value = yz.macId; return; }
-        yz.macId = mid; yz.mac = yz.maclar.get(mid) || null;
+        if (yz.dinliyor) { alert('Dinleme açıkken maç değiştirilemez. Önce durdurun.'); document.getElementById('yzMacSec').value = yz.otomatik ? YZ_OTOMATIK : yz.macId; return; }
+        yz.otomatik = mid === YZ_OTOMATIK;
+        yz.macId = yz.otomatik ? '' : mid; yz.mac = yz.maclar.get(yz.macId) || null;
+        yzSonucDinleyicileriniKur();
+    }
+    // Otomatik modda kayıt başlayan maç, sonuç tablosunda gösterilen maç olur.
+    function yzTakipMaciniAyarla(macId) {
+        if (!macId || macId === yz.macId) return;
+        yz.macId = macId; yz.mac = yz.maclar.get(macId) || null;
         yzSonucDinleyicileriniKur();
     }
 
@@ -190,7 +204,7 @@
 
     // ---------- Dinleme ----------
     async function yzDinlemeyiBaslat() {
-        if (!yz.macId) return alert('Önce maçı seçin.');
+        if (!yz.macId && !yz.otomatik) return alert('Önce maçı seçin (veya “Otomatik”i seçin).');
         if (!yzModel()) return alert('Önce Gemini anahtarını kaydedip modeli seçin (veya deneme modunu seçin).');
         if (yzModel() !== YZ_DENEME_MODELI && !yzAnahtar()) return alert('Gemini API anahtarı kayıtlı değil.');
         const mikId = document.getElementById('yzMikSec')?.value || '';
@@ -223,8 +237,19 @@
 
         try { const off = (await db.ref('.info/serverTimeOffset').once('value')).val(); if (typeof off === 'number') yz.sunucuFarki = off; } catch (_) { }
         yz.dinliyor = true;
-        yz.sayacRef = db.ref(`maclar/${yz.kategori}/${yz.macId}/konusmaSayaclari`);
-        yz.sayacRef.on('value', s => yzSayaclariIsle(s.val() || {}));
+        if (yz.otomatik) {
+            // Kategorideki bütün maçların sayaçları izlenir; hangi maçta sayaç başlarsa o kaydedilir.
+            yz.sayacRef = db.ref(`maclar/${yz.kategori}`);
+            yz.sayacRef.on('value', s => {
+                const liste = [];
+                s.forEach(m => { const ks = m.val()?.konusmaSayaclari || {}; for (const [sid, v] of Object.entries(ks)) liste.push({ macId: m.key, sayacId: sid, v }); });
+                yzSayaclariIsle(liste);
+            });
+        } else {
+            const macId = yz.macId;
+            yz.sayacRef = db.ref(`maclar/${yz.kategori}/${macId}/konusmaSayaclari`);
+            yz.sayacRef.on('value', s => yzSayaclariIsle(Object.entries(s.val() || {}).map(([sid, v]) => ({ macId, sayacId: sid, v }))));
+        }
         yz.kontrolTick = setInterval(yzKontrol, 500);
         window.addEventListener('beforeunload', yzSayfadanCikisUyarisi);
         document.getElementById('yzBaslatBtn').disabled = true;
@@ -262,41 +287,46 @@
         return yzSimdi() - Number(v.baslangicAt) < limit + 3000;
     }
 
-    function yzSayaclariIsle(sayaclar) {
-        yz.sonSayaclar = sayaclar;
+    // liste: [{macId, sayacId, v}] — tek maç modunda bir maçın, otomatik modda kategorinin bütün sayaçları.
+    function yzSayaclariIsle(liste) {
+        yz.sonSayaclar = new Map(liste.map(x => [x.macId + '|' + x.sayacId, x.v]));
         const k = yz.kayit;
         if (k && k.kaynak === 'sayac') {
-            const v = sayaclar[k.sayacId];
-            if (!v || !yzSayacAktifMi(v)) return yzKaydiBitir(v?.bitisNedeni || 'sayac_bitti', v);
-            if (Number(v.baslangicAt) !== k.sayacBaslangicAt) {
+            const v = yz.sonSayaclar.get(k.macId + '|' + k.sayacId);
+            if (!v || !yzSayacAktifMi(v)) { yzKaydiBitir(v?.bitisNedeni || 'sayac_bitti', v); }
+            else if (Number(v.baslangicAt) !== k.sayacBaslangicAt) {
                 // Sayaç sıfırlandı: önceki yarım kayıt atılır, konuşma baştan kaydedilir.
                 yz.kayit = null; yzIsEkleBilgi(`${v.ogrenci}: sayaç sıfırlandı, kayıt baştan başlatıldı.`);
             }
         }
         if (yz.kayit) return;
-        const aktif = Object.entries(sayaclar).filter(([, v]) => yzSayacAktifMi(v)).sort((a, b) => Number(b[1].baslangicAt) - Number(a[1].baslangicAt))[0];
-        if (aktif) yzKayitBaslat({ kaynak: 'sayac', sayacId: aktif[0], ...aktif[1] });
+        const aktif = liste.filter(x => yzSayacAktifMi(x.v)).sort((a, b) => Number(b.v.baslangicAt) - Number(a.v.baslangicAt))[0];
+        if (aktif) yzKayitBaslat({ kaynak: 'sayac', macId: aktif.macId, sayacId: aktif.sayacId, ...aktif.v });
     }
 
     function yzKontrol() {
         const sv = document.getElementById('yzSeviye'); if (sv) sv.style.width = Math.min(100, Math.round(yz.seviye * 400)) + '%';
         const k = yz.kayit, durum = document.getElementById('yzDurum');
         if (k && k.kaynak === 'sayac') {
-            const v = yz.sonSayaclar?.[k.sayacId];
+            const v = yz.sonSayaclar?.get(k.macId + '|' + k.sayacId);
             if (!yzSayacAktifMi(v)) return yzKaydiBitir('sure_doldu', v);
         }
         if (durum) {
             if (k) {
                 const sn = k.parcalar.reduce((t, p) => t + p.length, 0) / (yz.audioCtx?.sampleRate || 48000);
                 durum.innerHTML = `<b style="color:#ef4444">● KAYIT</b> ${htmlEscape(k.ogrenci)} · ${htmlEscape(yzTarafMetni(k.taraf))} · ${htmlEscape(k.okul || '')} · ${yzSaniyeMetni(sn)}${k.kismi ? ' <i>(konuşmanın başı kaçırıldı)</i>' : ''}${yz.kamera ? ' · 📷 ' + k.kareler.length + ' kare' : ''}`;
-            } else durum.innerHTML = '🎧 Dinleniyor — jüri bir öğrencinin sayacını başlattığında kayıt otomatik başlar.';
+            } else durum.innerHTML = yz.otomatik
+                ? `🎧 Dinleniyor (otomatik, ${htmlEscape(yz.kategori)}) — herhangi bir maçta öğrenci sayacı başladığında kayıt otomatik başlar.`
+                : '🎧 Dinleniyor — jüri bir öğrencinin sayacını başlattığında kayıt otomatik başlar.';
         }
     }
 
     function yzKayitBaslat(bilgi) {
         const kismi = bilgi.kaynak === 'sayac' && yzSimdi() - Number(bilgi.baslangicAt) > 5000;
+        const macId = bilgi.macId || yz.macId;
+        if (yz.otomatik) yzTakipMaciniAyarla(macId);
         yz.kayit = {
-            kaynak: bilgi.kaynak, sayacId: bilgi.sayacId, sayacBaslangicAt: Number(bilgi.baslangicAt) || Date.now(),
+            kaynak: bilgi.kaynak, macId, sayacId: bilgi.sayacId, sayacBaslangicAt: Number(bilgi.baslangicAt) || Date.now(),
             ogrenci: String(bilgi.ogrenci || '').split(' (')[0], okul: bilgi.okul || '', taraf: bilgi.taraf || '',
             limitSaniye: Number(bilgi.limitSaniye) || 360, parcalar: [], kareler: [], kismi, basladi: Date.now()
         };
@@ -307,6 +337,7 @@
     function yzElleBaslat() {
         if (!yz.dinliyor) return alert('Önce dinlemeyi başlatın.');
         if (yz.kayit) return alert('Zaten bir kayıt sürüyor.');
+        if (!yz.macId) return alert('Otomatik modda elle kayıt için önce bir maçta sayaç başlamış olmalı ya da maçı listeden seçin.');
         const ad = (document.getElementById('yzElleAd')?.value || '').trim(); if (!ad) return alert('Öğrenci adını yazın.');
         const t = document.getElementById('yzElleTaraf').value;
         const okul = t === 'huk' ? yz.mac?.hukOkul : yz.mac?.muhOkul;
@@ -333,7 +364,8 @@
         let kareler = k.kareler;
         if (kareler.length > YZ_EN_FAZLA_KARE) { const adim = kareler.length / YZ_EN_FAZLA_KARE; kareler = Array.from({ length: YZ_EN_FAZLA_KARE }, (_, i) => kareler[Math.floor(i * adim)]); }
         const is = {
-            id: k.sayacId + '_' + k.sayacBaslangicAt, kategori: yz.kategori, macId: yz.macId, mac: yz.mac,
+            id: k.sayacId + '_' + k.sayacBaslangicAt, kategori: yz.kategori, macId: k.macId, mac: yz.maclar.get(k.macId) || yz.mac,
+            tezHuk: yzTezHuk(), tezMuh: yzTezMuh(),
             ogrenci: k.ogrenci, okul: k.okul, taraf: k.taraf, sayacId: k.sayacId, sayacBaslangicAt: k.sayacBaslangicAt,
             kaynak: k.kaynak, kismi: k.kismi, bitisNedeni: neden, kayitSaniye: Math.round(sn),
             konusmaSaniye: Number(sayacVerisi?.sureSaniye) || Math.round(sn), limitSaniye: k.limitSaniye,
@@ -467,9 +499,12 @@
         return `Sen Millî Eğitim Bakanlığı okullar arası münazara turnuvasında deneyimli, tarafsız bir jüri üyesisin. Aşağıdaki ses kaydı tek bir öğrencinin konuşmasıdır.
 
 Kategori: ${is.kategori === 'LİSE' ? 'Lise' : 'Ortaokul'} (öğrencinin yaşına uygun beklenti düzeyi kullan)
-Münazara konusu: ${yzKonu() || 'Belirtilmedi; konuyu konuşmadan çıkar.'}
+Münazara iki tezlidir:
+- Hükümet tarafının savunduğu tez: ${is.tezHuk || 'Belirtilmedi; konuşmalardan çıkar.'}
+- Muhalefet tarafının savunduğu tez: ${is.tezMuh || (is.tezHuk ? 'Hükümet tezinin karşıtı' : 'Belirtilmedi; konuşmalardan çıkar.')}
 Maç: ${mac.hukOkul || '?'} (Hükümet) — ${mac.muhOkul || '?'} (Muhalefet)
 Konuşan öğrenci: ${is.ogrenci} · ${is.okul || ''} · Taraf: ${tarafAd}
+Bu öğrencinin savunması gereken tez: ${tarafAd === 'MUHALEFET' ? (is.tezMuh || 'Muhalefet tezi') : (is.tezHuk || 'Hükümet tezi')}
 Konuşma süresi sınırı: ${Math.round((is.limitSaniye || 360) / 60)} dakika · Kayıt uzunluğu: ${yzSaniyeMetni(is.kayitSaniye)}${is.kismi ? ' (kayıt konuşmanın başından sonra başladı; baş kısmı eksik)' : ''}
 ${kameraVar ? `Konuşma boyunca yaklaşık ${YZ_KARE_ARALIGI_MS / 1000} saniyede bir çekilmiş ${is.kareler.length} kamera karesi de eklendi.` : 'Kamera görüntüsü YOK.'}
 
@@ -480,7 +515,8 @@ Kurallar:
 - Her kriter için yalnızca belirtilen aralıkta TAM SAYI puan ver. Puanları şişirme; ortalama bir performans aralığın ortasındadır, en yüksek puan gerçekten üstün performansa verilir.
 - Kayıtta başkalarının (moderatör, jüri, seyirci) sesleri olabilir; yalnızca ${is.ogrenci} adlı öğrencinin konuşmasını değerlendir.
 - ${kameraVar ? '[GÖRSEL] kriterleri kamera karelerinden ve sesten değerlendir. Karelerde öğrenci açıkça görünmüyorsa o kriter için puan null olsun.' : '[GÖRSEL] işaretli kriterler (5, 6, 7) için puan MUTLAKA null olsun; görüntü olmadan bunları tahmin etme.'}
-- "Karşıt Görüşe Cevap Verebilme" için öğrencinin karşı tarafın argümanlarına değinip değinmediğine bak; hiç değinmiyorsa düşük puan ver.
+- Argüman kriterlerinde öğrencinin KENDİ tarafının tezini ne kadar iyi savunduğunu değerlendir; konudan sapma veya karşı tezi savunma puanı düşürür. Tezin kendisine katılıp katılmaman puanı etkilemesin.
+- "Karşıt Görüşe Cevap Verebilme" için öğrencinin karşı tarafın tezine ve argümanlarına değinip değinmediğine bak; hiç değinmiyorsa düşük puan ver.
 - "Konuşma Süresini Etkin Kullanabiliyor mu?" için kayıt uzunluğunu süre sınırıyla karşılaştır.
 - Ses anlaşılamıyorsa veya kayıtta konuşma yoksa ilgili kriterleri null bırak ve sesKalitesi alanını "zayif" yap.
 - Her kriter için gerekçe, konuşmadan somut bir kanıt içeren kısa bir Türkçe cümle olsun.
@@ -559,7 +595,7 @@ Kurallar:
             transkript: s.transkript, genelYorum: s.genelYorum, sesKalitesi: s.sesKalitesi, uyarilar: s.uyarilar,
             model, deneme: model === YZ_DENEME_MODELI, kareSayisi: is.kareler.length, kayitSaniye: is.kayitSaniye,
             konusmaSaniye: is.konusmaSaniye, kismiKayit: !!is.kismi, kaynak: is.kaynak, bitisNedeni: is.bitisNedeni || '',
-            sayacBaslangicAt: is.sayacBaslangicAt, konu: yzKonu(), clientId: getClientId(),
+            sayacBaslangicAt: is.sayacBaslangicAt, tezHuk: is.tezHuk || '', tezMuh: is.tezMuh || '', clientId: getClientId(),
             createdAt: firebase.database.ServerValue.TIMESTAMP, version: 1
         };
         await ref.set(kayit);

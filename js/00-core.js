@@ -1361,6 +1361,10 @@
                         <span><span class="home-card-title">🔐 Yönetici Modülü</span><span class="home-card-desc">Fikstür, öğrenci listeleri, maç sonuçları, öğrenci süreleri, hükmen kararlar ve özel raporlar.</span></span>
                         <span class="home-arrow">→</span>
                     </button>
+                    <button class="home-link" onclick="renderYapayZekaJuri()" style="grid-column:1/-1;border:2px solid #c0392b">
+                        <span><span class="home-card-title">🤖 Yapay Zeka Jürisi (Pilot)</span><span class="home-card-desc">Mikrofonlu bilgisayarda açık kalır. Konuşma sayacı başlayınca kaydeder, Gemini ile 13 kritere göre puanlar ve insan jürilerle karşılaştırır. Resmî sonuca etki etmez.</span></span>
+                        <span class="home-arrow">→</span>
+                    </button>
                 </div>
 <div class="home-foot"><span>Fikstür ve jüri puanları merkezi Firebase üzerinde tutulur.</span><button onclick="renderHakkinda()">Uygulama Hakkında →</button></div>
             </main>`;
